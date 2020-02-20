@@ -23,7 +23,7 @@ srv: open [
     [
         probe request/action
         if request/action = "GET /" [
-            response/content: read %index.html
+            response/content: to text! lib/read %index.html
             response/length: length-of response/content
         ]
         probe response
@@ -31,4 +31,18 @@ srv: open [
 ] 
     
 wait [srv]
+```
+or more simply
+
+```
+srv: open [
+    scheme: 'httpd 8888 
+    [
+        probe request/action
+        if request/action = "GET /" [
+            render to text! lib/read %index.html
+        ]
+        probe response
+    ]
+] 
 ```
